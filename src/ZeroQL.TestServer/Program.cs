@@ -1,7 +1,6 @@
 using System.Diagnostics;
 using System.Net;
 using HotChocolate.Language;
-using HotChocolate.Types.NodaTime;
 using ZeroQL.TestServer.Query;
 using ZeroQL.TestServer.Query.Models;
 using UuidType = ZeroQL.TestServer.Query.Models.UuidType;
@@ -37,10 +36,10 @@ public class Program
     {
         builder.WebHost.ConfigureKestrel(o => o.ListenAnyIP(context.Port));
 
-        builder.Services.AddMemoryCache()
-            .AddSha256DocumentHashProvider(HashFormat.Hex);
+        builder.Services.AddMemoryCache();
 
         var graphQLServer = builder.Services.AddGraphQLServer()
+            .AddSha256DocumentHashProvider(HashFormat.Hex)
             .AddTestServerTypes()
             .AddType<UploadType>()
             .AddType<InstantType>()
@@ -48,18 +47,17 @@ public class Program
             .AddType<IInterfaceThatNeverGetsUsed>()
             .AddType<Person>().BindRuntimeType<Uuid, UuidType>();
 
-        if (context.AutoPersisted)
-        {
-            graphQLServer
-                .UseAutomaticPersistedOperationPipeline()
-                .AddInMemoryOperationDocumentStorage();;
-        }
-        
-        if(!string.IsNullOrEmpty(context.QueriesPath)) 
+        if (!string.IsNullOrEmpty(context.QueriesPath))
         {
             graphQLServer
                 .UsePersistedOperationPipeline()
                 .AddFileSystemOperationDocumentStorage(context.QueriesPath);
+        }
+        else if (context.AutoPersisted)
+        {
+            graphQLServer
+                .UseAutomaticPersistedOperationPipeline()
+                .AddInMemoryOperationDocumentStorage();
         }
 
         var app = builder.Build();

@@ -72,8 +72,26 @@ public record struct GraphQLResolveContext(
         }
     }
 
+    public Dictionary<string, string> SchemaTypes { get; } = new();
+
     public GraphQLQueryVariable[] Variables
-        => PredefinedVariables.Values.Concat(DiscoveredVariables.Values).ToArray();
+        => PredefinedVariables.Values
+            .Concat(DiscoveredVariables.Values)
+            .Select(WithSchemaType)
+            .ToArray();
+
+    public GraphQLQueryVariable WithSchemaType(GraphQLQueryVariable variable)
+    {
+        if (variable.GraphQLType is null || !SchemaTypes.TryGetValue(variable.GraphQLValue, out var schemaType))
+        {
+            return variable;
+        }
+
+        return GraphQLQueryVariable.Variable(
+            variable.Name,
+            variable.TypeSymbol,
+            variable.GraphQLType.ReplaceGraphQLTypeName(schemaType));
+    }
 
     public GraphQLResolveContext WithParent(CSharpSyntaxNode parent)
     {

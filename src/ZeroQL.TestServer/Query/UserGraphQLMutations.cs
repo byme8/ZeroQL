@@ -20,10 +20,10 @@ public class UserGraphQLMutations
 
     public int DoError(IResolverContext context)
     {
-        throw new GraphQLException(new Error("Error", extensions: new Dictionary<string, object?>
-        {
-            {"message", "This is an error"}
-        }));
+        throw new GraphQLException(ErrorBuilder.New()
+            .SetMessage("Error")
+            .SetExtension("message", "This is an error")
+            .Build());
     }
 
     public async Task<int> AddUserProfileImage([GraphQLName("USER_ID")]int userId, IFile file)

@@ -46,7 +46,7 @@ The codebase is organized into these key components:
 
 2. **Testing**: Uses xUnit with Verify for snapshot testing. Generated code is verified against `.verified.txt` files.
 
-3. **Multi-targeting**: Supports .NET Standard 2.0, .NET 6.0, 7.0, 8.0, and 9.0. Use conditional compilation when needed.
+3. **Multi-targeting**: Targets .NET 10.0 and 11.0; `ZeroQL.Runtime` and `ZeroQL.MSBuild` also target .NET Standard 2.0, and `ZeroQL.Core` and `ZeroQL.SourceGenerators` target only .NET Standard 2.0. Use conditional compilation when needed.
 
 4. **Configuration**: Projects use `*.zeroql.json` files for configuration with JSON schema validation.
 

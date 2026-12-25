@@ -1,4 +1,7 @@
+using System.Text.Json;
+using HotChocolate.Features;
 using HotChocolate.Language;
+using HotChocolate.Text.Json;
 
 namespace ZeroQL.TestServer.Query.Models;
 
@@ -10,33 +13,23 @@ public sealed class UuidType : ScalarType<Uuid, StringValueNode>
     {
     }
 
-    public override IValueNode ParseResult(object? resultValue)
+    protected override Uuid OnCoerceInputLiteral(StringValueNode valueLiteral)
     {
-        if (resultValue is Uuid uuid)
-        {
-            return new StringValueNode(uuid.Value);
-        }
-
-        return new NullValueNode(null);
+        return new Uuid(valueLiteral.Value);
     }
 
-    protected override Uuid ParseLiteral(StringValueNode valueSyntax)
+    protected override Uuid OnCoerceInputValue(JsonElement inputValue, IFeatureProvider context)
     {
-        return new Uuid(valueSyntax.Value);
+        return new Uuid(inputValue.GetString()!);
     }
 
-    protected override StringValueNode ParseValue(Uuid runtimeValue)
+    protected override void OnCoerceOutputValue(Uuid runtimeValue, ResultElement resultValue)
+    {
+        resultValue.SetStringValue(runtimeValue.Value);
+    }
+
+    protected override StringValueNode OnValueToLiteral(Uuid runtimeValue)
     {
         return new StringValueNode(runtimeValue.Value);
-    }
-
-    public override object? Serialize(object? runtimeValue)
-    {
-        if (runtimeValue is Uuid uuid)
-        {
-            return uuid.Value;
-        }
-
-        return null;
     }
 }

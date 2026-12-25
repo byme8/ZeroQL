@@ -139,7 +139,13 @@ public static class Utils
             };
     }
 
-    private static string? ExtractTypeFromAttribute(ISymbol symbol) =>
+    public static string ReplaceGraphQLTypeName(this string graphQLType, string otherGraphQLType)
+    {
+        char[] modifiers = ['[', ']', '!'];
+        return graphQLType.Replace(graphQLType.Trim(modifiers), otherGraphQLType.Trim(modifiers));
+    }
+
+    public static string? ExtractTypeFromAttribute(ISymbol symbol) =>
         symbol.GetAttributes()
             .FirstOrDefault(o => o.AttributeClass?.Name == "GraphQLTypeAttribute")?
             .ConstructorArguments

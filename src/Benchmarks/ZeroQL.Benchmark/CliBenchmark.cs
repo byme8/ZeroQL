@@ -21,12 +21,10 @@ public class CliBenchmark
         var possiblePaths = new[]
         {
             Path.Combine(_workingDirectory, "zeroql.dll"),
+            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Release", "net11.0", "zeroql.dll"),
+            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Debug", "net11.0", "zeroql.dll"),
             Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Release", "net10.0", "zeroql.dll"),
             Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Debug", "net10.0", "zeroql.dll"),
-            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Release", "net9.0", "zeroql.dll"),
-            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Debug", "net9.0", "zeroql.dll"),
-            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Release", "net8.0", "zeroql.dll"),
-            Path.Combine(_workingDirectory, "..", "..", "..", "..", "ZeroQL.CLI", "bin", "Debug", "net8.0", "zeroql.dll"),
         };
 
         _cliPath = possiblePaths.FirstOrDefault(File.Exists)

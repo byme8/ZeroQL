@@ -98,10 +98,14 @@ public static class GraphQLQueryResolver
             return CancelledError;
         }
 
+        var typedVariables = variables
+            .Select(context.WithSchemaType)
+            .ToArray();
+
         var stringBuilder = new StringBuilder();
-        if (variables.Any())
+        if (typedVariables.Any())
         {
-            var variablesBody = variables
+            var variablesBody = typedVariables
                 .Select(o => $"{o.GraphQLValue}: {o.GraphQLType}")
                 .Join()
                 .Wrap("(", ") ");
@@ -116,7 +120,7 @@ public static class GraphQLQueryResolver
         return new GraphQLQueryResolverResult
         {
             Query = stringBuilder.ToString(),
-            Variables = availableVariables
+            Variables = typedVariables.ToDictionary(o => o.Name)
         };
     }
 
@@ -372,6 +376,7 @@ public static class GraphQLQueryResolver
         var value = argument.Expression.ToString();
         if (context.PredefinedVariables.TryGetValue(value, out var variable))
         {
+            RememberSchemaType(context, argument, variable);
             return variable.GraphQLValue;
         }
 
@@ -482,6 +487,26 @@ public static class GraphQLQueryResolver
         var childContext = context with { QueryVariableName = parameter };
 
         return ResolveQuery(childContext.WithParent(simpleLambda), simpleLambda.Body);
+    }
+
+    private static void RememberSchemaType(
+        GraphQLResolveContext context,
+        ArgumentSyntax argument,
+        GraphQLQueryVariable variable)
+    {
+        var symbol = context.SemanticModel.GetSymbolInfo(argument.Parent!.Parent!, context.CancellationToken);
+        if (symbol.Symbol is not IMethodSymbol method || GetParameterSymbol(method, argument) is not { } parameter)
+        {
+            return;
+        }
+
+        var schemaType = Utils.ExtractTypeFromAttribute(parameter);
+        if (schemaType is null)
+        {
+            return;
+        }
+
+        context.SchemaTypes[variable.GraphQLValue] = schemaType;
     }
 
     private static IParameterSymbol? GetParameterSymbol(IMethodSymbol methodSymbol, ArgumentSyntax argumentSyntax)

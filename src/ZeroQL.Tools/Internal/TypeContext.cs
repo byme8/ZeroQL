@@ -18,12 +18,14 @@ public class TypeContext
         { "String", "string" },
         { "Short", "short" },
         { "Byte", "byte" },
+        { "UnsignedByte", "byte" },
         { "Int", "int" },
         { "Long", "long" },
         { "Float", "double" },
         { "Decimal", "decimal" },
         { "DateTime", "DateTimeOffset" },
         { "TimeSpan", "TimeSpan" },
+        { "Duration", "TimeSpan" },
         { "Date", "DateOnly" },
         { "LocalDate", "DateOnly" },
         { "LocalTime", "TimeOnly" },
@@ -32,6 +34,7 @@ public class TypeContext
         { "Boolean", "bool" },
         { "Upload", "global::ZeroQL.Upload" },
         { "JSON", "global::System.Text.Json.JsonElement" },
+        { "Any", "global::System.Text.Json.JsonElement" },
     };
 
     public TypeContext(

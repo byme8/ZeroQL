@@ -5,7 +5,11 @@
   },
   Errors: [
     {
-      Message: Error
+      Message: Error,
+      Path: [
+        containerWithoutError,
+        containerWithError
+      ]
     }
   ]
 }
