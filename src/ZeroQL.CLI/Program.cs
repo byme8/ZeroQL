@@ -1,11 +1,12 @@
 ﻿using CliFx;
 using ZeroQL.CLI.Commands;
 
-await new CliApplicationBuilder()
-    .AddCommand<ConfigInitCommand>()
-    .AddCommand<ConfigEchoOutputCommand>()
-    .AddCommand<GenerateCommand>()
-    .AddCommand<ExtractQueriesCommand>()
-    .AddCommand<PullSchemaCommand>()
+await new CommandLineApplicationBuilder()
+    .SetExecutableName("dotnet zeroql")
+    .AddCommand(ConfigInitCommand.Descriptor)
+    .AddCommand(ConfigEchoOutputCommand.Descriptor)
+    .AddCommand(GenerateCommand.Descriptor)
+    .AddCommand(ExtractQueriesCommand.Descriptor)
+    .AddCommand(PullSchemaCommand.Descriptor)
     .Build()
     .RunAsync();

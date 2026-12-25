@@ -1,6 +1,4 @@
 using System.Reflection;
-using Buildalyzer;
-using Buildalyzer.Workspaces;
 using AwesomeAssertions;
 using ZeroQL.Tests.Core;
 using Microsoft.CodeAnalysis;
@@ -16,18 +14,8 @@ public static class TestProject
     public const string FullCall = "await qlClient.Query(static q => q.Me(o => o.FirstName));";
     public const string FullLine = "var response = await qlClient.Query(static q => q.Me(o => o.FirstName));";
 
-    static TestProject()
-    {
-        var manager = new AnalyzerManager();
-        manager.GetProject(@"../../../../TestApp/ZeroQL.TestApp/ZeroQL.TestApp.csproj");
-        Workspace = manager.GetWorkspace();
-
-        Project = Workspace.CurrentSolution.Projects.First(o => o.Name == "ZeroQL.TestApp");
-    }
-
-    public static Project Project { get; }
-
-    public static AdhocWorkspace Workspace { get; }
+    public static Project Project { get; } =
+        ProjectLoader.Load("../../../../TestApp/ZeroQL.TestApp/ZeroQL.TestApp.csproj");
 
     public static async Task<object> Execute(this Assembly assembly, CancellationToken token = default)
     {
@@ -43,7 +31,6 @@ public static class TestProject
 
     public static async Task<object> Execute(this Project project, CancellationToken token = default)
     {
-        project = await project.RemoveSyntaxTreesFromReferences();;
         var assembly = await project.CompileToRealAssembly();
         var response = await assembly.Execute(token);
 
@@ -61,7 +48,6 @@ public static class TestProject
     public static async Task<IGraphQLResult> Validate(this Project project, string? graphqlQuery,
         bool checkError = true)
     {
-        project = await project.RemoveSyntaxTreesFromReferences();
         var assembly = await project.CompileToRealAssembly();
         var response = await assembly.Execute();
         var queryResponse = (IGraphQLResult)response;

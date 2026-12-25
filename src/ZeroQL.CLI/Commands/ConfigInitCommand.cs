@@ -1,6 +1,6 @@
 using System.Text.Json;
 using CliFx;
-using CliFx.Attributes;
+using CliFx.Binding;
 using CliFx.Infrastructure;
 using ZeroQL.Config;
 using ZeroQL.Core.Config;
@@ -8,7 +8,7 @@ using ZeroQL.Core.Config;
 namespace ZeroQL.CLI.Commands;
 
 [Command("config init", Description = "Initialize a new configuration file")]
-public class ConfigInitCommand : ICommand
+public partial class ConfigInitCommand : ICommand
 {
     [CommandOption("output", 'o', Description = "Output file path, ./zeroql.json by default")]
     public string Output { get; set; } = "./config.zeroql.json";

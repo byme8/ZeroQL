@@ -1,5 +1,5 @@
 using CliFx;
-using CliFx.Attributes;
+using CliFx.Binding;
 using CliFx.Infrastructure;
 using ZeroQL.CLI.Converters;
 using ZeroQL.Config;
@@ -7,7 +7,7 @@ using ZeroQL.Config;
 namespace ZeroQL.CLI.Commands;
 
 [Command("schema pull", Description = "Pulls the schema from a remote server")]
-public class PullSchemaCommand : ICommand
+public partial class PullSchemaCommand : ICommand
 {
     [CommandOption(
         "config",
@@ -20,7 +20,8 @@ public class PullSchemaCommand : ICommand
         "url",
         'u',
         Description =
-            "The url to pull the schema from. For example, https://server.com/graphql")]
+            "The url to pull the schema from. For example, https://server.com/graphql",
+        Converter = typeof(UrlConverter))]
     public Uri? Url { get; set; }
     
     [CommandOption("output", 'o', Description = "The output file. For example, './schema.graphql'")]
@@ -41,7 +42,8 @@ public class PullSchemaCommand : ICommand
     
     [CommandOption(
         "timeout",
-        Description = "Timeout in seconds for downloading the schema. Default is 30 seconds")]
+        Description = "Timeout in seconds for downloading the schema. Default is 30 seconds",
+        Converter = typeof(TimeoutConverter))]
     public int? Timeout { get; set; }
     
     public async ValueTask ExecuteAsync(IConsole console)

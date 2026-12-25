@@ -38,7 +38,7 @@ namespace TestApp
         public LimitZeroQL __Limit { get; set; }
 
         [ZeroQL.GraphQLName("limit")]
-        public T Limit<T>(Func<LimitZeroQL, T> selector = default !)
+        public T Limit<T>(Func<LimitZeroQL, T> selector = default!)
         {
             return __Limit is null ? throw new NullReferenceException("Limit is null but it should not be null. Schema can be outdated.") : selector(__Limit);
         }
@@ -63,7 +63,7 @@ namespace TestApp
         public LimitZeroQL __PerVariant { get; set; }
 
         [ZeroQL.GraphQLName("perVariant")]
-        public T PerVariant<T>(Func<LimitZeroQL, T> selector = default !)
+        public T PerVariant<T>(Func<LimitZeroQL, T> selector = default!)
         {
             return __PerVariant is null ? throw new NullReferenceException("PerVariant is null but it should not be null. Schema can be outdated.") : selector(__PerVariant);
         }
@@ -74,7 +74,7 @@ namespace TestApp
         public LimitZeroQL? __MaybePerVariant { get; set; }
 
         [ZeroQL.GraphQLName("maybePerVariant")]
-        public T? MaybePerVariant<T>(Func<LimitZeroQL, T> selector = default !)
+        public T? MaybePerVariant<T>(Func<LimitZeroQL, T> selector = default!)
         {
             return __MaybePerVariant is null ? default : selector(__MaybePerVariant);
         }
@@ -85,7 +85,7 @@ namespace TestApp
         public LimitZeroQL[] __PerVariants { get; set; }
 
         [ZeroQL.GraphQLName("perVariants")]
-        public T[] PerVariants<T>(Func<LimitZeroQL, T> selector = default !)
+        public T[] PerVariants<T>(Func<LimitZeroQL, T> selector = default!)
         {
             return __PerVariants is null ? throw new NullReferenceException("PerVariants is null but it should not be null. Schema can be outdated.") : __PerVariants.Select(o => o is null ? throw new NullReferenceException("PerVariants is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -96,7 +96,7 @@ namespace TestApp
         public LimitZeroQL[]? __MaybePerVariants { get; set; }
 
         [ZeroQL.GraphQLName("maybePerVariants")]
-        public T[]? MaybePerVariants<T>(Func<LimitZeroQL, T> selector = default !)
+        public T[]? MaybePerVariants<T>(Func<LimitZeroQL, T> selector = default!)
         {
             return __MaybePerVariants?.Select(o => o is null ? throw new NullReferenceException("MaybePerVariants is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -107,7 +107,7 @@ namespace TestApp
         public Container __Limit { get; set; }
 
         [ZeroQL.GraphQLName("limit")]
-        public T Limit<T>(Func<Container, T> selector = default !)
+        public T Limit<T>(Func<Container, T> selector = default!)
         {
             return __Limit is null ? throw new NullReferenceException("Limit is null but it should not be null. Schema can be outdated.") : selector(__Limit);
         }
@@ -118,7 +118,7 @@ namespace TestApp
         public Container[] __Limits { get; set; }
 
         [ZeroQL.GraphQLName("limits")]
-        public T[] Limits<T>(Func<Container, T> selector = default !)
+        public T[] Limits<T>(Func<Container, T> selector = default!)
         {
             return __Limits is null ? throw new NullReferenceException("Limits is null but it should not be null. Schema can be outdated.") : __Limits.Select(o => o is null ? throw new NullReferenceException("Limits is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -129,7 +129,7 @@ namespace TestApp
         public long[] __UserIds { get; set; }
 
         [ZeroQL.GraphQLName("userIds")]
-        public long[] UserIds([ZeroQL.GraphQLType("Limit!")] LimitZeroQL limit = default !)
+        public long[] UserIds([ZeroQL.GraphQLType("Limit!")] LimitZeroQL limit = default!)
         {
             return __UserIds;
         }

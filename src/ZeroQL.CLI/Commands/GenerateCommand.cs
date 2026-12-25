@@ -1,5 +1,5 @@
 using CliFx;
-using CliFx.Attributes;
+using CliFx.Binding;
 using CliFx.Infrastructure;
 using ZeroQL.Bootstrap;
 using ZeroQL.CLI.Converters;
@@ -11,7 +11,7 @@ using ZeroQL.Internal;
 namespace ZeroQL.CLI.Commands;
 
 [Command("generate", Description = "Generates C# classes from graphql file.")]
-public class GenerateCommand : ICommand
+public partial class GenerateCommand : ICommand
 {
     [CommandOption(
         "config",
@@ -38,7 +38,11 @@ public class GenerateCommand : ICommand
     [CommandOption("output", 'o', Description = "The output file. For example, './Generated/GraphQL.g.cs'")]
     public string Output { get; set; }
 
-    [CommandOption("visibility", 'v', Description = "The visibility within the assembly for the generated client")]
+    [CommandOption(
+        "visibility",
+        'v',
+        Description = "The visibility within the assembly for the generated client",
+        Converter = typeof(VisibilityConverter))]
     public ClientVisibility? Visibility { get; set; }
 
     [CommandOption(
@@ -55,10 +59,15 @@ public class GenerateCommand : ICommand
 
     [CommandOption(
         "netstandard-compatibility",
-        Description = "Enables netstandard compatibility during generation.")]
+        Description = "Enables netstandard compatibility during generation.",
+        Converter = typeof(NetstandardCompatibilityConverter))]
     public bool? NetstandardCompatibility { get; set; } = null;
 
-    [CommandOption("force", 'f', Description = "Ignore checksum check and generate source code")]
+    [CommandOption(
+        "force",
+        'f',
+        Description = "Ignore checksum check and generate source code",
+        Converter = typeof(ForceConverter))]
     public bool Force { get; set; }
 
     public async ValueTask ExecuteAsync(IConsole console)

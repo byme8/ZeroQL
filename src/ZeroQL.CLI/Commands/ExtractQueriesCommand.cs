@@ -1,23 +1,23 @@
 ﻿using System.Reflection;
 using System.Runtime.Loader;
 using CliFx;
-using CliFx.Attributes;
+using CliFx.Binding;
 using CliFx.Infrastructure;
 using ZeroQL.Stores;
 
 namespace ZeroQL.CLI.Commands;
 
 [Command("queries extract", Description = "Extracts graphql queries from assembly.")]
-public class ExtractQueriesCommand : ICommand
+public partial class ExtractQueriesCommand : ICommand
 {
-    [CommandOption("assembly", 'a', Description = "The assembly that contains the graphql client. For example, './MyApp.dll'", IsRequired = true)]
-    public string AssemblyFile { get; set; }
+    [CommandOption("assembly", 'a', Description = "The assembly that contains the graphql client. For example, './MyApp.dll'")]
+    public required string AssemblyFile { get; set; }
 
-    [CommandOption("class", 'c', Description = "The graphql client class name. For example, 'TestGraphQLClient", IsRequired = true)]
-    public string ClientName { get; set; }
+    [CommandOption("class", 'c', Description = "The graphql client class name. For example, 'TestGraphQLClient")]
+    public required string ClientName { get; set; }
 
-    [CommandOption("output", 'o', Description = "The output folder. For example, './Queries'", IsRequired = true)]
-    public string Output { get; set; }
+    [CommandOption("output", 'o', Description = "The output folder. For example, './Queries'")]
+    public required string Output { get; set; }
 
     public async ValueTask ExecuteAsync(IConsole console)
     {

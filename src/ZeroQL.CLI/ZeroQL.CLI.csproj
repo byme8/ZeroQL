@@ -13,7 +13,7 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="CliFx" Version="2.3.6" />
+        <PackageReference Include="CliFx" Version="3.1.0" />
         <PackageReference Include="HotChocolate.Utilities.Introspection" Version="16.8.3" />
     </ItemGroup>
 

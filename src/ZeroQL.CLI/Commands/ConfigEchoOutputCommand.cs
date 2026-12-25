@@ -1,5 +1,5 @@
 ﻿using CliFx;
-using CliFx.Attributes;
+using CliFx.Binding;
 using CliFx.Infrastructure;
 using ZeroQL.Config;
 using ZeroQL.Core.Config;
@@ -7,7 +7,7 @@ using ZeroQL.Core.Config;
 namespace ZeroQL.CLI.Commands;
 
 [Command("config output", Description = "Reads output from config file. Command as workaround for MSBuild inability to read json.")]
-public class ConfigEchoOutputCommand : ICommand
+public partial class ConfigEchoOutputCommand : ICommand
 {
     [CommandOption(
         "config",

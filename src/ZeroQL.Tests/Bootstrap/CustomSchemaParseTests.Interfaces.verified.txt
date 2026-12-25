@@ -17,7 +17,7 @@
         public IUser __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T Creator<T>(Func<IUser, T> selector = default !);
+        public T Creator<T>(Func<IUser, T> selector = default!);
     }
 ,
   figureStubInterface:
@@ -38,7 +38,7 @@
         public IUser __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T Creator<T>(Func<IUser, T> selector = default !)
+        public T Creator<T>(Func<IUser, T> selector = default!)
         {
             return __Creator is null ? throw new NullReferenceException("Creator is null but it should not be null. Schema can be outdated.") : selector(__Creator);
         }
@@ -59,7 +59,7 @@
         public Point __TopLeft { get; set; }
 
         [ZeroQL.GraphQLName("topLeft")]
-        public T TopLeft<T>(Func<Point, T> selector = default !)
+        public T TopLeft<T>(Func<Point, T> selector = default!)
         {
             return __TopLeft is null ? throw new NullReferenceException("TopLeft is null but it should not be null. Schema can be outdated.") : selector(__TopLeft);
         }
@@ -70,7 +70,7 @@
         public Point __BottomRight { get; set; }
 
         [ZeroQL.GraphQLName("bottomRight")]
-        public T BottomRight<T>(Func<Point, T> selector = default !)
+        public T BottomRight<T>(Func<Point, T> selector = default!)
         {
             return __BottomRight is null ? throw new NullReferenceException("BottomRight is null but it should not be null. Schema can be outdated.") : selector(__BottomRight);
         }
@@ -85,7 +85,7 @@
         public IUser __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T Creator<T>(Func<IUser, T> selector = default !)
+        public T Creator<T>(Func<IUser, T> selector = default!)
         {
             return __Creator is null ? throw new NullReferenceException("Creator is null but it should not be null. Schema can be outdated.") : selector(__Creator);
         }
@@ -106,7 +106,7 @@
         public Point __Center { get; set; }
 
         [ZeroQL.GraphQLName("center")]
-        public T Center<T>(Func<Point, T> selector = default !)
+        public T Center<T>(Func<Point, T> selector = default!)
         {
             return __Center is null ? throw new NullReferenceException("Center is null but it should not be null. Schema can be outdated.") : selector(__Center);
         }
@@ -125,7 +125,7 @@
         public User __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T Creator<T>(Func<User, T> selector = default !)
+        public T Creator<T>(Func<User, T> selector = default!)
         {
             return __Creator is null ? throw new NullReferenceException("Creator is null but it should not be null. Schema can be outdated.") : selector(__Creator);
         }
@@ -136,7 +136,7 @@
         IUser IFigure.__Creator { get; set; }
 
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        T IFigure.Creator<T>(Func<IUser, T> selector = default !)
+        T IFigure.Creator<T>(Func<IUser, T> selector = default!)
             where T : default
         {
             return __Creator is null ? throw new NullReferenceException("Creator is null but it should not be null. Schema can be outdated.") : selector(__Creator);
@@ -175,7 +175,7 @@
         public IUser __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T Creator<T>(Func<IUser, T> selector = default !)
+        public T Creator<T>(Func<IUser, T> selector = default!)
         {
             return __Creator is null ? throw new NullReferenceException("Creator is null but it should not be null. Schema can be outdated.") : selector(__Creator);
         }

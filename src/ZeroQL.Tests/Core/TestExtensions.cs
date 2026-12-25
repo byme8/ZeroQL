@@ -130,42 +130,12 @@ public static class TestExtensions
     public static async Task<GeneratorDriverRunResult> ApplyGenerator(this Project project,
         params IIncrementalGenerator[] generator)
     {
-        project = await project.RemoveSyntaxTreesFromReferences();
-
         var projectCompilation = await project.GetCompilationAsync();
         var driver = CSharpGeneratorDriver.Create(generator)
             .RunGenerators(projectCompilation!);
 
         var result = driver.GetRunResult();
         return result;
-    }
-
-    public static async Task<Project> RemoveSyntaxTreesFromReferences(this Project project)
-    {
-        var solution = project.Solution;
-        var projectReferencesCompilationTasks = project.ProjectReferences
-            .Select(o => solution.GetProject(o.ProjectId)!.GetCompilationAsync())
-            .ToArray();
-
-        var compilations = await Task.WhenAll(projectReferencesCompilationTasks);
-        var assembliesAsBytes = compilations
-            .Select(o =>
-            {
-                var memoryStream = new MemoryStream();
-                o!.Emit(memoryStream);
-                return memoryStream.ToArray();
-            })
-            .ToArray();
-
-        var metadataReferences = assembliesAsBytes
-            .Select(o => MetadataReference.CreateFromImage(o))
-            .ToArray();
-
-        project = project
-            .WithProjectReferences(Enumerable.Empty<ProjectReference>())
-            .AddMetadataReferences(metadataReferences);
-
-        return project;
     }
 
     public static async Task<Diagnostic[]> ApplyAnalyzers(this Project project)

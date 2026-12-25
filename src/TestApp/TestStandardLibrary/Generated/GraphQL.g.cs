@@ -42,7 +42,7 @@ namespace GraphQL.TestServer
         public Point __Center { get; set; }
 
         [ZeroQL.GraphQLName("center")]
-        public T Center<T>(Func<Point, T> selector = default !)
+        public T Center<T>(Func<Point, T> selector = default!)
         {
             return __Center is null ? throw new NullReferenceException("Center is null but it should not be null. Schema can be outdated.") : selector(__Center);
         }
@@ -61,7 +61,7 @@ namespace GraphQL.TestServer
         public Person? __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T? Creator<T>(Func<Person, T> selector = default !)
+        public T? Creator<T>(Func<Person, T> selector = default!)
         {
             return __Creator is null ? default : selector(__Creator);
         }
@@ -72,7 +72,7 @@ namespace GraphQL.TestServer
         IPerson? IFigure.__Creator { get; set; }
 
         [global::System.ComponentModel.EditorBrowsable(global::System.ComponentModel.EditorBrowsableState.Never)]
-        T? IFigure.Creator<T>(Func<IPerson, T> selector = default !)
+        T? IFigure.Creator<T>(Func<IPerson, T> selector = default!)
             where T : default
         {
             return __Creator is null ? default : selector(__Creator);
@@ -102,7 +102,7 @@ namespace GraphQL.TestServer
         public ContainerWithError? __ContainerWithError { get; set; }
 
         [ZeroQL.GraphQLName("containerWithError")]
-        public T? ContainerWithError<T>(Func<ContainerWithError, T> selector = default !)
+        public T? ContainerWithError<T>(Func<ContainerWithError, T> selector = default!)
         {
             return __ContainerWithError is null ? default : selector(__ContainerWithError);
         }
@@ -122,7 +122,7 @@ namespace GraphQL.TestServer
         public IFigure __Figure { get; set; }
 
         [ZeroQL.GraphQLName("figure")]
-        public T Figure<T>(Func<IFigure, T> selector = default !)
+        public T Figure<T>(Func<IFigure, T> selector = default!)
         {
             return __Figure is null ? throw new NullReferenceException("Figure is null but it should not be null. Schema can be outdated.") : selector(__Figure);
         }
@@ -133,7 +133,7 @@ namespace GraphQL.TestServer
         public User __Author { get; set; }
 
         [ZeroQL.GraphQLName("author")]
-        public T Author<T>(Func<User, T> selector = default !)
+        public T Author<T>(Func<User, T> selector = default!)
         {
             return __Author is null ? throw new NullReferenceException("Author is null but it should not be null. Schema can be outdated.") : selector(__Author);
         }
@@ -161,7 +161,7 @@ namespace GraphQL.TestServer
         public User __Author { get; set; }
 
         [ZeroQL.GraphQLName("author")]
-        public T Author<T>(Func<User, T> selector = default !)
+        public T Author<T>(Func<User, T> selector = default!)
         {
             return __Author is null ? throw new NullReferenceException("Author is null but it should not be null. Schema can be outdated.") : selector(__Author);
         }
@@ -216,7 +216,7 @@ namespace GraphQL.TestServer
         public Limit2ZeroQL? __Limit2 { get; set; }
 
         [ZeroQL.GraphQLName("limit2")]
-        public T? Limit2<T>(Func<Limit2ZeroQL, T> selector = default !)
+        public T? Limit2<T>(Func<Limit2ZeroQL, T> selector = default!)
         {
             return __Limit2 is null ? default : selector(__Limit2);
         }
@@ -250,7 +250,7 @@ namespace GraphQL.TestServer
         public global::GraphQL.TestServer.uuid __CreateUserId { get; set; }
 
         [ZeroQL.GraphQLName("createUserId")]
-        public global::GraphQL.TestServer.uuid CreateUserId([ZeroQL.GraphQLType("uuid!")] global::GraphQL.TestServer.uuid id = default !)
+        public global::GraphQL.TestServer.uuid CreateUserId([ZeroQL.GraphQLType("uuid!")] global::GraphQL.TestServer.uuid id = default!)
         {
             return __CreateUserId;
         }
@@ -261,7 +261,7 @@ namespace GraphQL.TestServer
         public DateTimeOffset __DateTime { get; set; }
 
         [ZeroQL.GraphQLName("dateTime")]
-        public DateTimeOffset DateTime([ZeroQL.GraphQLType("DateTime!")] DateTimeOffset dateTime = default !)
+        public DateTimeOffset DateTime([ZeroQL.GraphQLType("DateTime!")] DateTimeOffset dateTime = default!)
         {
             return __DateTime;
         }
@@ -272,7 +272,7 @@ namespace GraphQL.TestServer
         public DateTimeOffset? []? __DateTimes { get; set; }
 
         [ZeroQL.GraphQLName("dateTimes")]
-        public DateTimeOffset?[]? DateTimes([ZeroQL.GraphQLType("[DateTime]")] DateTimeOffset[]? dateTime = default !)
+        public DateTimeOffset?[]? DateTimes([ZeroQL.GraphQLType("[DateTime]")] DateTimeOffset[]? dateTime = default!)
         {
             return __DateTimes;
         }
@@ -283,7 +283,7 @@ namespace GraphQL.TestServer
         public DateTimeOffset __DateTimeOffset { get; set; }
 
         [ZeroQL.GraphQLName("dateTimeOffset")]
-        public DateTimeOffset DateTimeOffset([ZeroQL.GraphQLType("DateTime!")] DateTimeOffset dateTimeOffset = default !)
+        public DateTimeOffset DateTimeOffset([ZeroQL.GraphQLType("DateTime!")] DateTimeOffset dateTimeOffset = default!)
         {
             return __DateTimeOffset;
         }
@@ -294,7 +294,7 @@ namespace GraphQL.TestServer
         public TimeSpan __TimeSpan { get; set; }
 
         [ZeroQL.GraphQLName("timeSpan")]
-        public TimeSpan TimeSpan([ZeroQL.GraphQLType("Duration!")] TimeSpan timeSpan = default !)
+        public TimeSpan TimeSpan([ZeroQL.GraphQLType("Duration!")] TimeSpan timeSpan = default!)
         {
             return __TimeSpan;
         }
@@ -305,7 +305,7 @@ namespace GraphQL.TestServer
         public DateTime __DateOnly { get; set; }
 
         [ZeroQL.GraphQLName("dateOnly")]
-        public DateTime DateOnly([ZeroQL.GraphQLType("LocalDate!")] DateTime dateOnly = default !)
+        public DateTime DateOnly([ZeroQL.GraphQLType("LocalDate!")] DateTime dateOnly = default!)
         {
             return __DateOnly;
         }
@@ -316,7 +316,7 @@ namespace GraphQL.TestServer
         public DateTime __TimeOnly { get; set; }
 
         [ZeroQL.GraphQLName("timeOnly")]
-        public DateTime TimeOnly([ZeroQL.GraphQLType("LocalTime!")] DateTime timeOnly = default !)
+        public DateTime TimeOnly([ZeroQL.GraphQLType("LocalTime!")] DateTime timeOnly = default!)
         {
             return __TimeOnly;
         }
@@ -327,7 +327,7 @@ namespace GraphQL.TestServer
         public global::GraphQL.TestServer.Instant __CreateInstant { get; set; }
 
         [ZeroQL.GraphQLName("createInstant")]
-        public global::GraphQL.TestServer.Instant CreateInstant([ZeroQL.GraphQLType("Instant!")] global::GraphQL.TestServer.Instant instant = default !)
+        public global::GraphQL.TestServer.Instant CreateInstant([ZeroQL.GraphQLType("Instant!")] global::GraphQL.TestServer.Instant instant = default!)
         {
             return __CreateInstant;
         }
@@ -338,7 +338,7 @@ namespace GraphQL.TestServer
         public User __AddUser { get; set; }
 
         [ZeroQL.GraphQLName("addUser")]
-        public T AddUser<T>([ZeroQL.GraphQLType("String!")] string firstName = default !, [ZeroQL.GraphQLType("String!")] string lastName = default !, Func<User, T> selector = default !)
+        public T AddUser<T>([ZeroQL.GraphQLType("String!")] string firstName = default!, [ZeroQL.GraphQLType("String!")] string lastName = default!, Func<User, T> selector = default!)
         {
             return __AddUser is null ? throw new NullReferenceException("AddUser is null but it should not be null. Schema can be outdated.") : selector(__AddUser);
         }
@@ -353,7 +353,7 @@ namespace GraphQL.TestServer
         public int __AddUserProfileImage { get; set; }
 
         [ZeroQL.GraphQLName("addUserProfileImage")]
-        public int AddUserProfileImage([ZeroQL.GraphQLType("Int!")] int USER_ID = default !, [ZeroQL.GraphQLType("Upload!")] global::ZeroQL.Upload file = default !)
+        public int AddUserProfileImage([ZeroQL.GraphQLType("Int!")] int USER_ID = default!, [ZeroQL.GraphQLType("Upload!")] global::ZeroQL.Upload file = default!)
         {
             return __AddUserProfileImage;
         }
@@ -364,7 +364,7 @@ namespace GraphQL.TestServer
         public int __AddMyProfileImage { get; set; }
 
         [ZeroQL.GraphQLName("addMyProfileImage")]
-        public int AddMyProfileImage([ZeroQL.GraphQLType("Upload!")] global::ZeroQL.Upload file = default !)
+        public int AddMyProfileImage([ZeroQL.GraphQLType("Upload!")] global::ZeroQL.Upload file = default!)
         {
             return __AddMyProfileImage;
         }
@@ -375,7 +375,7 @@ namespace GraphQL.TestServer
         public int __AddUsersInfo { get; set; }
 
         [ZeroQL.GraphQLName("addUsersInfo")]
-        public int AddUsersInfo([ZeroQL.GraphQLType("[UserInfoInput!]!")] UserInfoInput[] users = default !)
+        public int AddUsersInfo([ZeroQL.GraphQLType("[UserInfoInput!]!")] UserInfoInput[] users = default!)
         {
             return __AddUsersInfo;
         }
@@ -386,7 +386,7 @@ namespace GraphQL.TestServer
         public int __AddUsersInfoWithEmails { get; set; }
 
         [ZeroQL.GraphQLName("addUsersInfoWithEmails")]
-        public int AddUsersInfoWithEmails([ZeroQL.GraphQLType("AddUsersInput!")] AddUsersInput input = default !)
+        public int AddUsersInfoWithEmails([ZeroQL.GraphQLType("AddUsersInput!")] AddUsersInput input = default!)
         {
             return __AddUsersInfoWithEmails;
         }
@@ -397,7 +397,7 @@ namespace GraphQL.TestServer
         public int __AddUserKindPascal { get; set; }
 
         [ZeroQL.GraphQLName("addUserKindPascal")]
-        public int AddUserKindPascal([ZeroQL.GraphQLType("UserKindPascal!")] UserKindPascal userKindPascal = default !)
+        public int AddUserKindPascal([ZeroQL.GraphQLType("UserKindPascal!")] UserKindPascal userKindPascal = default!)
         {
             return __AddUserKindPascal;
         }
@@ -408,7 +408,7 @@ namespace GraphQL.TestServer
         public LimitZeroQL __AddLimit { get; set; }
 
         [ZeroQL.GraphQLName("addLimit")]
-        public T AddLimit<T>([ZeroQL.GraphQLType("LimitInput!")] LimitInputZeroQL limit = default !, Func<LimitZeroQL, T> selector = default !)
+        public T AddLimit<T>([ZeroQL.GraphQLType("LimitInput!")] LimitInputZeroQL limit = default!, Func<LimitZeroQL, T> selector = default!)
         {
             return __AddLimit is null ? throw new NullReferenceException("AddLimit is null but it should not be null. Schema can be outdated.") : selector(__AddLimit);
         }
@@ -419,7 +419,7 @@ namespace GraphQL.TestServer
         public LimitZeroQL? __AddLimitNullable { get; set; }
 
         [ZeroQL.GraphQLName("addLimitNullable")]
-        public T? AddLimitNullable<T>([ZeroQL.GraphQLType("LimitInput")] LimitInputZeroQL? limit = default !, Func<LimitZeroQL, T> selector = default !)
+        public T? AddLimitNullable<T>([ZeroQL.GraphQLType("LimitInput")] LimitInputZeroQL? limit = default!, Func<LimitZeroQL, T> selector = default!)
         {
             return __AddLimitNullable is null ? default : selector(__AddLimitNullable);
         }
@@ -430,7 +430,7 @@ namespace GraphQL.TestServer
         public Limit2ZeroQL __AddLimit2 { get; set; }
 
         [ZeroQL.GraphQLName("addLimit2")]
-        public T AddLimit2<T>([ZeroQL.GraphQLType("Limit2Input!")] Limit2Input limit = default !, Func<Limit2ZeroQL, T> selector = default !)
+        public T AddLimit2<T>([ZeroQL.GraphQLType("Limit2Input!")] Limit2Input limit = default!, Func<Limit2ZeroQL, T> selector = default!)
         {
             return __AddLimit2 is null ? throw new NullReferenceException("AddLimit2 is null but it should not be null. Schema can be outdated.") : selector(__AddLimit2);
         }
@@ -441,7 +441,7 @@ namespace GraphQL.TestServer
         public Limit2ZeroQL? __AddLimit2Nullable { get; set; }
 
         [ZeroQL.GraphQLName("addLimit2Nullable")]
-        public T? AddLimit2Nullable<T>([ZeroQL.GraphQLType("Limit2Input")] Limit2Input? limit = default !, Func<Limit2ZeroQL, T> selector = default !)
+        public T? AddLimit2Nullable<T>([ZeroQL.GraphQLType("Limit2Input")] Limit2Input? limit = default!, Func<Limit2ZeroQL, T> selector = default!)
         {
             return __AddLimit2Nullable is null ? default : selector(__AddLimit2Nullable);
         }
@@ -452,7 +452,7 @@ namespace GraphQL.TestServer
         public Limit3? __AddLimit3 { get; set; }
 
         [ZeroQL.GraphQLName("addLimit3")]
-        public T? AddLimit3<T>([ZeroQL.GraphQLType("Limit3Input")] Limit3InputZeroQL? limit = default !, Func<Limit3, T> selector = default !)
+        public T? AddLimit3<T>([ZeroQL.GraphQLType("Limit3Input")] Limit3InputZeroQL? limit = default!, Func<Limit3, T> selector = default!)
         {
             return __AddLimit3 is null ? default : selector(__AddLimit3);
         }
@@ -463,7 +463,7 @@ namespace GraphQL.TestServer
         public Limit2ZeroQL[] __AddLimits { get; set; }
 
         [ZeroQL.GraphQLName("addLimits")]
-        public T[] AddLimits<T>([ZeroQL.GraphQLType("[Limit2Input!]!")] Limit2Input[] limit = default !, Func<Limit2ZeroQL, T> selector = default !)
+        public T[] AddLimits<T>([ZeroQL.GraphQLType("[Limit2Input!]!")] Limit2Input[] limit = default!, Func<Limit2ZeroQL, T> selector = default!)
         {
             return __AddLimits is null ? throw new NullReferenceException("AddLimits is null but it should not be null. Schema can be outdated.") : __AddLimits.Select(o => o is null ? throw new NullReferenceException("AddLimits is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -474,7 +474,7 @@ namespace GraphQL.TestServer
         public lower_case_type_name __AddLowerCaseTypeName { get; set; }
 
         [ZeroQL.GraphQLName("addLowerCaseTypeName")]
-        public T AddLowerCaseTypeName<T>([ZeroQL.GraphQLType("lower_case_type_nameInput!")] lower_case_type_nameInput value = default !, Func<lower_case_type_name, T> selector = default !)
+        public T AddLowerCaseTypeName<T>([ZeroQL.GraphQLType("lower_case_type_nameInput!")] lower_case_type_nameInput value = default!, Func<lower_case_type_name, T> selector = default!)
         {
             return __AddLowerCaseTypeName is null ? throw new NullReferenceException("AddLowerCaseTypeName is null but it should not be null. Schema can be outdated.") : selector(__AddLowerCaseTypeName);
         }
@@ -485,7 +485,7 @@ namespace GraphQL.TestServer
         public int __AddValues { get; set; }
 
         [ZeroQL.GraphQLName("addValues")]
-        public int AddValues([ZeroQL.GraphQLType("String!")] string text = default !, [ZeroQL.GraphQLType("UnsignedByte!")] byte value1 = default !, [ZeroQL.GraphQLType("UnsignedByte")] byte? value2 = default !, [ZeroQL.GraphQLType("Short!")] short value3 = default !, [ZeroQL.GraphQLType("Short")] short? value4 = default !, [ZeroQL.GraphQLType("Int!")] int value5 = default !, [ZeroQL.GraphQLType("Int")] int? value6 = default !, [ZeroQL.GraphQLType("Long!")] long value7 = default !, [ZeroQL.GraphQLType("Long")] long? value8 = default !, [ZeroQL.GraphQLType("Float!")] double value9 = default !, [ZeroQL.GraphQLType("Float")] double? value10 = default !, [ZeroQL.GraphQLType("Float!")] double value11 = default !, [ZeroQL.GraphQLType("Float")] double? value12 = default !, [ZeroQL.GraphQLType("Decimal!")] decimal value13 = default !, [ZeroQL.GraphQLType("Decimal")] decimal? value14 = default !, [ZeroQL.GraphQLType("DateTime!")] DateTimeOffset value15 = default !, [ZeroQL.GraphQLType("DateTime")] DateTimeOffset? value16 = default !, [ZeroQL.GraphQLType("LocalDate!")] DateTime value17 = default !, [ZeroQL.GraphQLType("LocalDate")] DateTime? value18 = default !, [ZeroQL.GraphQLType("UUID!")] Guid value19 = default !, [ZeroQL.GraphQLType("UUID")] Guid? value20 = default !, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value21 = default !, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value22 = default !, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value23 = default !, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value24 = default !, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value25 = default !, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value26 = default !, [ZeroQL.GraphQLType("[KeyValuePairOfStringAndStringInput!]!")] KeyValuePairOfStringAndStringInput[] value27 = default !, [ZeroQL.GraphQLType("[KeyValuePairOfStringAndStringInput!]")] KeyValuePairOfStringAndStringInput[]? value28 = default !, [ZeroQL.GraphQLType("KeyValuePairOfStringAndStringInput!")] KeyValuePairOfStringAndStringInput value29 = default !, [ZeroQL.GraphQLType("KeyValuePairOfStringAndStringInput")] KeyValuePairOfStringAndStringInput? value30 = default !, [ZeroQL.GraphQLType("DateTime!")] DateTimeOffset value31 = default !, [ZeroQL.GraphQLType("DateTime")] DateTimeOffset? value32 = default !)
+        public int AddValues([ZeroQL.GraphQLType("String!")] string text = default!, [ZeroQL.GraphQLType("UnsignedByte!")] byte value1 = default!, [ZeroQL.GraphQLType("UnsignedByte")] byte? value2 = default!, [ZeroQL.GraphQLType("Short!")] short value3 = default!, [ZeroQL.GraphQLType("Short")] short? value4 = default!, [ZeroQL.GraphQLType("Int!")] int value5 = default!, [ZeroQL.GraphQLType("Int")] int? value6 = default!, [ZeroQL.GraphQLType("Long!")] long value7 = default!, [ZeroQL.GraphQLType("Long")] long? value8 = default!, [ZeroQL.GraphQLType("Float!")] double value9 = default!, [ZeroQL.GraphQLType("Float")] double? value10 = default!, [ZeroQL.GraphQLType("Float!")] double value11 = default!, [ZeroQL.GraphQLType("Float")] double? value12 = default!, [ZeroQL.GraphQLType("Decimal!")] decimal value13 = default!, [ZeroQL.GraphQLType("Decimal")] decimal? value14 = default!, [ZeroQL.GraphQLType("DateTime!")] DateTimeOffset value15 = default!, [ZeroQL.GraphQLType("DateTime")] DateTimeOffset? value16 = default!, [ZeroQL.GraphQLType("LocalDate!")] DateTime value17 = default!, [ZeroQL.GraphQLType("LocalDate")] DateTime? value18 = default!, [ZeroQL.GraphQLType("UUID!")] Guid value19 = default!, [ZeroQL.GraphQLType("UUID")] Guid? value20 = default!, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value21 = default!, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value22 = default!, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value23 = default!, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value24 = default!, [ZeroQL.GraphQLType("[UUID!]!")] Guid[] value25 = default!, [ZeroQL.GraphQLType("[UUID!]")] Guid[]? value26 = default!, [ZeroQL.GraphQLType("[KeyValuePairOfStringAndStringInput!]!")] KeyValuePairOfStringAndStringInput[] value27 = default!, [ZeroQL.GraphQLType("[KeyValuePairOfStringAndStringInput!]")] KeyValuePairOfStringAndStringInput[]? value28 = default!, [ZeroQL.GraphQLType("KeyValuePairOfStringAndStringInput!")] KeyValuePairOfStringAndStringInput value29 = default!, [ZeroQL.GraphQLType("KeyValuePairOfStringAndStringInput")] KeyValuePairOfStringAndStringInput? value30 = default!, [ZeroQL.GraphQLType("DateTime!")] DateTimeOffset value31 = default!, [ZeroQL.GraphQLType("DateTime")] DateTimeOffset? value32 = default!)
         {
             return __AddValues;
         }
@@ -544,7 +544,7 @@ namespace GraphQL.TestServer
         public IPerson? __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T? Creator<T>(Func<IPerson, T> selector = default !)
+        public T? Creator<T>(Func<IPerson, T> selector = default!)
         {
             return __Creator is null ? default : selector(__Creator);
         }
@@ -560,7 +560,7 @@ namespace GraphQL.TestServer
         public int __Int { get; set; }
 
         [ZeroQL.GraphQLName("int")]
-        public int Int([ZeroQL.GraphQLType("Int!")] int @int = default !)
+        public int Int([ZeroQL.GraphQLType("Int!")] int @int = default!)
         {
             return __Int;
         }
@@ -571,7 +571,7 @@ namespace GraphQL.TestServer
         public int __Object { get; set; }
 
         [ZeroQL.GraphQLName("object")]
-        public int Object([ZeroQL.GraphQLType("Int!")] int @object = default !)
+        public int Object([ZeroQL.GraphQLType("Int!")] int @object = default!)
         {
             return __Object;
         }
@@ -582,7 +582,7 @@ namespace GraphQL.TestServer
         public ContainerWithoutError? __ContainerWithoutError { get; set; }
 
         [ZeroQL.GraphQLName("containerWithoutError")]
-        public T? ContainerWithoutError<T>(Func<ContainerWithoutError, T> selector = default !)
+        public T? ContainerWithoutError<T>(Func<ContainerWithoutError, T> selector = default!)
         {
             return __ContainerWithoutError is null ? default : selector(__ContainerWithoutError);
         }
@@ -593,7 +593,7 @@ namespace GraphQL.TestServer
         public IEntity[] __Entities { get; set; }
 
         [ZeroQL.GraphQLName("entities")]
-        public T[] Entities<T>(Func<IEntity, T> selector = default !)
+        public T[] Entities<T>(Func<IEntity, T> selector = default!)
         {
             return __Entities is null ? throw new NullReferenceException("Entities is null but it should not be null. Schema can be outdated.") : __Entities.Select(o => o is null ? throw new NullReferenceException("Entities is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -604,7 +604,7 @@ namespace GraphQL.TestServer
         public IFigure[] __Figures { get; set; }
 
         [ZeroQL.GraphQLName("figures")]
-        public T[] Figures<T>(Func<IFigure, T> selector = default !)
+        public T[] Figures<T>(Func<IFigure, T> selector = default!)
         {
             return __Figures is null ? throw new NullReferenceException("Figures is null but it should not be null. Schema can be outdated.") : __Figures.Select(o => o is null ? throw new NullReferenceException("Figures is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -615,7 +615,7 @@ namespace GraphQL.TestServer
         public Circle[] __Circles { get; set; }
 
         [ZeroQL.GraphQLName("circles")]
-        public T[] Circles<T>(Func<Circle, T> selector = default !)
+        public T[] Circles<T>(Func<Circle, T> selector = default!)
         {
             return __Circles is null ? throw new NullReferenceException("Circles is null but it should not be null. Schema can be outdated.") : __Circles.Select(o => o is null ? throw new NullReferenceException("Circles is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -626,7 +626,7 @@ namespace GraphQL.TestServer
         public Square[] __Squares { get; set; }
 
         [ZeroQL.GraphQLName("squares")]
-        public T[] Squares<T>(Func<Square, T> selector = default !)
+        public T[] Squares<T>(Func<Square, T> selector = default!)
         {
             return __Squares is null ? throw new NullReferenceException("Squares is null but it should not be null. Schema can be outdated.") : __Squares.Select(o => o is null ? throw new NullReferenceException("Squares is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -641,7 +641,7 @@ namespace GraphQL.TestServer
         public JsonDocument __JsonUsersDocument { get; set; }
 
         [ZeroQL.GraphQLName("jsonUsersDocument")]
-        public T JsonUsersDocument<T>(Func<JsonDocument, T> selector = default !)
+        public T JsonUsersDocument<T>(Func<JsonDocument, T> selector = default!)
         {
             return __JsonUsersDocument is null ? throw new NullReferenceException("JsonUsersDocument is null but it should not be null. Schema can be outdated.") : selector(__JsonUsersDocument);
         }
@@ -664,7 +664,7 @@ namespace GraphQL.TestServer
         public PostContent[] __Posts { get; set; }
 
         [ZeroQL.GraphQLName("posts")]
-        public T[] Posts<T>(Func<PostContent, T> selector = default !)
+        public T[] Posts<T>(Func<PostContent, T> selector = default!)
         {
             return __Posts is null ? throw new NullReferenceException("Posts is null but it should not be null. Schema can be outdated.") : __Posts.Select(o => o is null ? throw new NullReferenceException("Posts is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -675,7 +675,7 @@ namespace GraphQL.TestServer
         public ImageContent __Image { get; set; }
 
         [ZeroQL.GraphQLName("image")]
-        public T Image<T>(Func<ImageContent, T> selector = default !)
+        public T Image<T>(Func<ImageContent, T> selector = default!)
         {
             return __Image is null ? throw new NullReferenceException("Image is null but it should not be null. Schema can be outdated.") : selector(__Image);
         }
@@ -686,7 +686,7 @@ namespace GraphQL.TestServer
         public TextContent __Text { get; set; }
 
         [ZeroQL.GraphQLName("text")]
-        public T Text<T>(Func<TextContent, T> selector = default !)
+        public T Text<T>(Func<TextContent, T> selector = default!)
         {
             return __Text is null ? throw new NullReferenceException("Text is null but it should not be null. Schema can be outdated.") : selector(__Text);
         }
@@ -697,7 +697,7 @@ namespace GraphQL.TestServer
         public FigureContent __Figure { get; set; }
 
         [ZeroQL.GraphQLName("figure")]
-        public T Figure<T>(Func<FigureContent, T> selector = default !)
+        public T Figure<T>(Func<FigureContent, T> selector = default!)
         {
             return __Figure is null ? throw new NullReferenceException("Figure is null but it should not be null. Schema can be outdated.") : selector(__Figure);
         }
@@ -708,7 +708,7 @@ namespace GraphQL.TestServer
         public User __Me { get; set; }
 
         [ZeroQL.GraphQLName("me")]
-        public T Me<T>(Func<User, T> selector = default !)
+        public T Me<T>(Func<User, T> selector = default!)
         {
             return __Me is null ? throw new NullReferenceException("Me is null but it should not be null. Schema can be outdated.") : selector(__Me);
         }
@@ -720,7 +720,7 @@ namespace GraphQL.TestServer
 
         [ZeroQL.GraphQLName("currentUser")]
         [System.ObsoleteAttribute("Use Me instead")]
-        public T CurrentUser<T>(Func<User, T> selector = default !)
+        public T CurrentUser<T>(Func<User, T> selector = default!)
         {
             return __CurrentUser is null ? throw new NullReferenceException("CurrentUser is null but it should not be null. Schema can be outdated.") : selector(__CurrentUser);
         }
@@ -731,7 +731,7 @@ namespace GraphQL.TestServer
         public User __MEWITHSUPPERCASING { get; set; }
 
         [ZeroQL.GraphQLName("MEWITHSUPPERCASING")]
-        public T MEWITHSUPPERCASING<T>(Func<User, T> selector = default !)
+        public T MEWITHSUPPERCASING<T>(Func<User, T> selector = default!)
         {
             return __MEWITHSUPPERCASING is null ? throw new NullReferenceException("MEWITHSUPPERCASING is null but it should not be null. Schema can be outdated.") : selector(__MEWITHSUPPERCASING);
         }
@@ -742,7 +742,7 @@ namespace GraphQL.TestServer
         public User __MeWithPascalCasing { get; set; }
 
         [ZeroQL.GraphQLName("MeWithPascalCasing")]
-        public T MeWithPascalCasing<T>(Func<User, T> selector = default !)
+        public T MeWithPascalCasing<T>(Func<User, T> selector = default!)
         {
             return __MeWithPascalCasing is null ? throw new NullReferenceException("MeWithPascalCasing is null but it should not be null. Schema can be outdated.") : selector(__MeWithPascalCasing);
         }
@@ -753,7 +753,7 @@ namespace GraphQL.TestServer
         public User[] __Users { get; set; }
 
         [ZeroQL.GraphQLName("users")]
-        public T[] Users<T>([ZeroQL.GraphQLType("UserFilterInput")] UserFilterInput? filter = default !, [ZeroQL.GraphQLType("Int")] int? page = default !, [ZeroQL.GraphQLType("Int")] int? size = default !, Func<User, T> selector = default !)
+        public T[] Users<T>([ZeroQL.GraphQLType("UserFilterInput")] UserFilterInput? filter = default!, [ZeroQL.GraphQLType("Int")] int? page = default!, [ZeroQL.GraphQLType("Int")] int? size = default!, Func<User, T> selector = default!)
         {
             return __Users is null ? throw new NullReferenceException("Users is null but it should not be null. Schema can be outdated.") : __Users.Select(o => o is null ? throw new NullReferenceException("Users is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -772,7 +772,7 @@ namespace GraphQL.TestServer
         public User[][] __UsersMatrix { get; set; }
 
         [ZeroQL.GraphQLName("usersMatrix")]
-        public T[][] UsersMatrix<T>(Func<User, T> selector = default !)
+        public T[][] UsersMatrix<T>(Func<User, T> selector = default!)
         {
             return __UsersMatrix is null ? throw new NullReferenceException("UsersMatrix is null but it should not be null. Schema can be outdated.") : __UsersMatrix.Select(o => o is null ? throw new NullReferenceException("UsersMatrix is null but it should not be null. Schema can be outdated.") : o.Select(o => o is null ? throw new NullReferenceException("o is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray()).ToArray();
         }
@@ -783,7 +783,7 @@ namespace GraphQL.TestServer
         public User[] __UsersByKind { get; set; }
 
         [ZeroQL.GraphQLName("usersByKind")]
-        public T[] UsersByKind<T>([ZeroQL.GraphQLType("UserKind!")] UserKind kind = default !, [ZeroQL.GraphQLType("Int!")] int page = default !, [ZeroQL.GraphQLType("Int!")] int size = default !, Func<User, T> selector = default !)
+        public T[] UsersByKind<T>([ZeroQL.GraphQLType("UserKind!")] UserKind kind = default!, [ZeroQL.GraphQLType("Int!")] int page = default!, [ZeroQL.GraphQLType("Int!")] int size = default!, Func<User, T> selector = default!)
         {
             return __UsersByKind is null ? throw new NullReferenceException("UsersByKind is null but it should not be null. Schema can be outdated.") : __UsersByKind.Select(o => o is null ? throw new NullReferenceException("UsersByKind is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -794,7 +794,7 @@ namespace GraphQL.TestServer
         public int[] __UsersIds { get; set; }
 
         [ZeroQL.GraphQLName("usersIds")]
-        public int[] UsersIds([ZeroQL.GraphQLType("UserKind")] UserKind? kind = default !, [ZeroQL.GraphQLType("Int!")] int page = default !, [ZeroQL.GraphQLType("Int")] int? size = default !, [ZeroQL.GraphQLType("String")] string? filter = default !, [ZeroQL.GraphQLType("[Int!]")] int[]? ids = default !)
+        public int[] UsersIds([ZeroQL.GraphQLType("UserKind")] UserKind? kind = default!, [ZeroQL.GraphQLType("Int!")] int page = default!, [ZeroQL.GraphQLType("Int")] int? size = default!, [ZeroQL.GraphQLType("String")] string? filter = default!, [ZeroQL.GraphQLType("[Int!]")] int[]? ids = default!)
         {
             return __UsersIds;
         }
@@ -805,7 +805,7 @@ namespace GraphQL.TestServer
         public User? __User { get; set; }
 
         [ZeroQL.GraphQLName("user")]
-        public T? User<T>([ZeroQL.GraphQLType("Int!")] int id = default !, Func<User, T> selector = default !)
+        public T? User<T>([ZeroQL.GraphQLType("Int!")] int id = default!, Func<User, T> selector = default!)
         {
             return __User is null ? default : selector(__User);
         }
@@ -816,7 +816,7 @@ namespace GraphQL.TestServer
         public User[] __UsersByIds { get; set; }
 
         [ZeroQL.GraphQLName("usersByIds")]
-        public T[] UsersByIds<T>([ZeroQL.GraphQLType("[Int!]!")] int[] ids = default !, Func<User, T> selector = default !)
+        public T[] UsersByIds<T>([ZeroQL.GraphQLType("[Int!]!")] int[] ids = default!, Func<User, T> selector = default!)
         {
             return __UsersByIds is null ? throw new NullReferenceException("UsersByIds is null but it should not be null. Schema can be outdated.") : __UsersByIds.Select(o => o is null ? throw new NullReferenceException("UsersByIds is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -827,7 +827,7 @@ namespace GraphQL.TestServer
         public UserKind __UserKind { get; set; }
 
         [ZeroQL.GraphQLName("userKind")]
-        public UserKind UserKind([ZeroQL.GraphQLType("Int!")] int id = default !)
+        public UserKind UserKind([ZeroQL.GraphQLType("Int!")] int id = default!)
         {
             return __UserKind;
         }
@@ -838,7 +838,7 @@ namespace GraphQL.TestServer
         public User? __Admin { get; set; }
 
         [ZeroQL.GraphQLName("admin")]
-        public T? Admin<T>([ZeroQL.GraphQLType("Int!")] int id = default !, Func<User, T> selector = default !)
+        public T? Admin<T>([ZeroQL.GraphQLType("Int!")] int id = default!, Func<User, T> selector = default!)
         {
             return __Admin is null ? default : selector(__Admin);
         }
@@ -849,7 +849,7 @@ namespace GraphQL.TestServer
         public TypesContainer __Container { get; set; }
 
         [ZeroQL.GraphQLName("container")]
-        public T Container<T>(Func<TypesContainer, T> selector = default !)
+        public T Container<T>(Func<TypesContainer, T> selector = default!)
         {
             return __Container is null ? throw new NullReferenceException("Container is null but it should not be null. Schema can be outdated.") : selector(__Container);
         }
@@ -878,7 +878,7 @@ namespace GraphQL.TestServer
         public IPerson? __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T? Creator<T>([ZeroQL.GraphQLType("String")] string? name = default !, Func<IPerson, T> selector = default !)
+        public T? Creator<T>([ZeroQL.GraphQLType("String")] string? name = default!, Func<IPerson, T> selector = default!)
         {
             return __Creator is null ? default : selector(__Creator);
         }
@@ -893,7 +893,7 @@ namespace GraphQL.TestServer
         public Point __TopLeft { get; set; }
 
         [ZeroQL.GraphQLName("topLeft")]
-        public T TopLeft<T>(Func<Point, T> selector = default !)
+        public T TopLeft<T>(Func<Point, T> selector = default!)
         {
             return __TopLeft is null ? throw new NullReferenceException("TopLeft is null but it should not be null. Schema can be outdated.") : selector(__TopLeft);
         }
@@ -904,7 +904,7 @@ namespace GraphQL.TestServer
         public Point __BottomRight { get; set; }
 
         [ZeroQL.GraphQLName("bottomRight")]
-        public T BottomRight<T>(Func<Point, T> selector = default !)
+        public T BottomRight<T>(Func<Point, T> selector = default!)
         {
             return __BottomRight is null ? throw new NullReferenceException("BottomRight is null but it should not be null. Schema can be outdated.") : selector(__BottomRight);
         }
@@ -914,7 +914,7 @@ namespace GraphQL.TestServer
         public double Perimeter { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        T IFigure.Creator<T>(Func<IPerson, T> selector = default !)
+        T IFigure.Creator<T>(Func<IPerson, T> selector = default!)
         {
             return __Creator is null ? default : selector(__Creator);
         }
@@ -938,7 +938,7 @@ namespace GraphQL.TestServer
         public User __Author { get; set; }
 
         [ZeroQL.GraphQLName("author")]
-        public T Author<T>(Func<User, T> selector = default !)
+        public T Author<T>(Func<User, T> selector = default!)
         {
             return __Author is null ? throw new NullReferenceException("Author is null but it should not be null. Schema can be outdated.") : selector(__Author);
         }
@@ -1062,7 +1062,7 @@ namespace GraphQL.TestServer
         public KeyValuePairOfStringAndString[] __Value27 { get; set; }
 
         [ZeroQL.GraphQLName("value27")]
-        public T[] Value27<T>(Func<KeyValuePairOfStringAndString, T> selector = default !)
+        public T[] Value27<T>(Func<KeyValuePairOfStringAndString, T> selector = default!)
         {
             return __Value27 is null ? throw new NullReferenceException("Value27 is null but it should not be null. Schema can be outdated.") : __Value27.Select(o => o is null ? throw new NullReferenceException("Value27 is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -1073,7 +1073,7 @@ namespace GraphQL.TestServer
         public KeyValuePairOfStringAndString[]? __Value28 { get; set; }
 
         [ZeroQL.GraphQLName("value28")]
-        public T[]? Value28<T>(Func<KeyValuePairOfStringAndString, T> selector = default !)
+        public T[]? Value28<T>(Func<KeyValuePairOfStringAndString, T> selector = default!)
         {
             return __Value28?.Select(o => o is null ? throw new NullReferenceException("Value28 is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -1084,7 +1084,7 @@ namespace GraphQL.TestServer
         public KeyValuePairOfStringAndString __Value29 { get; set; }
 
         [ZeroQL.GraphQLName("value29")]
-        public T Value29<T>(Func<KeyValuePairOfStringAndString, T> selector = default !)
+        public T Value29<T>(Func<KeyValuePairOfStringAndString, T> selector = default!)
         {
             return __Value29 is null ? throw new NullReferenceException("Value29 is null but it should not be null. Schema can be outdated.") : selector(__Value29);
         }
@@ -1095,7 +1095,7 @@ namespace GraphQL.TestServer
         public KeyValuePairOfStringAndString? __Value30 { get; set; }
 
         [ZeroQL.GraphQLName("value30")]
-        public T? Value30<T>(Func<KeyValuePairOfStringAndString, T> selector = default !)
+        public T? Value30<T>(Func<KeyValuePairOfStringAndString, T> selector = default!)
         {
             return __Value30 is null ? default : selector(__Value30);
         }
@@ -1139,7 +1139,7 @@ namespace GraphQL.TestServer
         public Role? __Role { get; set; }
 
         [ZeroQL.GraphQLName("role")]
-        public T? Role<T>(Func<Role, T> selector = default !)
+        public T? Role<T>(Func<Role, T> selector = default!)
         {
             return __Role is null ? default : selector(__Role);
         }
@@ -1150,7 +1150,7 @@ namespace GraphQL.TestServer
         public UserLoginAttempt[] __LoginAttempts { get; set; }
 
         [ZeroQL.GraphQLName("loginAttempts")]
-        public T[] LoginAttempts<T>(Func<UserLoginAttempt, T> selector = default !)
+        public T[] LoginAttempts<T>(Func<UserLoginAttempt, T> selector = default!)
         {
             return __LoginAttempts is null ? throw new NullReferenceException("LoginAttempts is null but it should not be null. Schema can be outdated.") : __LoginAttempts.Select(o => o is null ? throw new NullReferenceException("LoginAttempts is null but it should not be null. Schema can be outdated.") : selector(o)).ToArray();
         }
@@ -1202,7 +1202,7 @@ namespace GraphQL.TestServer
         public IPerson? __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T? Creator<T>(Func<IPerson, T> selector = default !);
+        public T? Creator<T>(Func<IPerson, T> selector = default!);
     }
 
     [System.CodeDom.Compiler.GeneratedCode ( "ZeroQL" ,  "1.0.0.0" )]
@@ -1222,7 +1222,7 @@ namespace GraphQL.TestServer
         public IPerson? __Creator { get; set; }
 
         [ZeroQL.GraphQLName("creator")]
-        public T? Creator<T>(Func<IPerson, T> selector = default !)
+        public T? Creator<T>(Func<IPerson, T> selector = default!)
         {
             return __Creator is null ? default : selector(__Creator);
         }

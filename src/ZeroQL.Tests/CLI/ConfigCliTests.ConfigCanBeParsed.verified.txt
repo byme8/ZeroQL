@@ -14,5 +14,6 @@
       Rect: Geometry.Rect
     }
   ],
-  Force: false
+  Force: false,
+  IsHelpRequested: false
 }

@@ -13,7 +13,7 @@
         public StaffZeroQL? []? __Staff { get; set; }
 
         [ZeroQL.GraphQLName("staff")]
-        public T?[]? Staff<T>(Func<StaffZeroQL, T> selector = default !)
+        public T?[]? Staff<T>(Func<StaffZeroQL, T> selector = default!)
         {
             return __Staff?.Select(o => o is null ? default : selector(o)).ToArray();
         }

@@ -136,10 +136,12 @@ public class CliTests : IntegrationTest
         await File.WriteAllBytesAsync(fileName, bytes);
 
         using var console = new FakeInMemoryConsole();
-        var generateCommand = new ExtractQueriesCommand();
-        generateCommand.AssemblyFile = fileName;
-        generateCommand.ClientName = "GraphQL.TestServer.TestServerClient";
-        generateCommand.Output = $"../../../../TestApp/ZeroQL.TestApp/bin/{uniqueId}/queries";
+        var generateCommand = new ExtractQueriesCommand
+        {
+            AssemblyFile = fileName,
+            ClientName = "GraphQL.TestServer.TestServerClient",
+            Output = $"../../../../TestApp/ZeroQL.TestApp/bin/{uniqueId}/queries",
+        };
 
         await generateCommand.ExecuteAsync(console);
 
@@ -168,10 +170,12 @@ public class CliTests : IntegrationTest
         await File.WriteAllBytesAsync(fileName, bytes);
 
         using var console = new FakeInMemoryConsole();
-        var command = new ExtractQueriesCommand();
-        command.AssemblyFile = fileName;
-        command.ClientName = "GraphQL.TestServer.TestServerClient";
-        command.Output = $"../../../../TestApp/ZeroQL.TestApp/bin/queries/{uniqueId}/queries";
+        var command = new ExtractQueriesCommand
+        {
+            AssemblyFile = fileName,
+            ClientName = "GraphQL.TestServer.TestServerClient",
+            Output = $"../../../../TestApp/ZeroQL.TestApp/bin/queries/{uniqueId}/queries",
+        };
 
         await command.ExecuteAsync(console);
 

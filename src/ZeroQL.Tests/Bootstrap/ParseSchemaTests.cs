@@ -1,5 +1,4 @@
 ﻿using AwesomeAssertions;
-using Microsoft.Build.Logging.StructuredLogger;
 using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -42,7 +41,7 @@ public class ParseSchemaTests
 
         var graphql = GraphQLGenerator.ToCSharp(TestSchema.RawSchema, options);
 
-        var hashCodeLine = graphql.GetLines().First();
+        var hashCodeLine = graphql.ReplaceLineEndings("\n").Split('\n').First();
         await Verify(graphql)
             .Track(hashCodeLine);
     }
@@ -57,7 +56,7 @@ public class ParseSchemaTests
 
         var csharp = GraphQLGenerator.ToCSharp(TestSchema.RawSchema, options);
 
-        var hashCodeLine = csharp.GetLines().First();
+        var hashCodeLine = csharp.ReplaceLineEndings("\n").Split('\n').First();
         await Verify(csharp)
             .Track(hashCodeLine);
     }

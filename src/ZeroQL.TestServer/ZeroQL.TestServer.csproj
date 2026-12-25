@@ -12,7 +12,7 @@
         <PackageReference Include="HotChocolate.PersistedOperations.InMemory" Version="16.8.3" />
         <PackageReference Include="HotChocolate.Types.Analyzers" Version="16.8.3" />
         <PackageReference Include="HotChocolate.Types.NodaTime" Version="16.8.3" />
-        <PackageReference Include="Swashbuckle.AspNetCore" Version="10.1.0" />
+        <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
     </ItemGroup>
 
 </Project>
