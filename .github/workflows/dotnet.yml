@@ -10,6 +10,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
     - name: Checkout
       uses: actions/checkout@v4
@@ -26,7 +30,12 @@ jobs:
     - name: Restore dependencies
       run: dotnet restore ./ZeroQL.sln
     - name: Build And Pack
-      run: | 
-        pwsh ./pack.ps1 -version ${GITHUB_REF_NAME:1}
-        cd ./nugets
-        dotnet nuget push *.nupkg --skip-duplicate -s https://nuget.org -k ${{ secrets.API_KEY }} 
+      run: pwsh ./pack.ps1 -version ${GITHUB_REF_NAME:1}
+    - name: NuGet login
+      id: login
+      uses: NuGet/login@v1
+      with:
+        user: ${{ secrets.NUGET_USER }}
+    - name: Push
+      working-directory: ./nugets
+      run: dotnet nuget push *.nupkg --skip-duplicate -s https://api.nuget.org/v3/index.json -k ${{ steps.login.outputs.NUGET_API_KEY }}
