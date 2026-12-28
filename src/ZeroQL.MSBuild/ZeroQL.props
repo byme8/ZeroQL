@@ -1,7 +1,6 @@
 ﻿<Project>
     <ItemGroup Condition="$(ZeroQLOnBuildTriggerEnabled) != 'False'">
-        <ZeroQLConfig Include="**/*.zeroql.json"/>
-        <ZeroQLConfig Include="*.zeroql.json"/>
+        <ZeroQLConfig Include="**/*.zeroql.json" Exclude="$(DefaultItemExcludes)"/>
     </ItemGroup>
 
     <UsingTask Condition="$(ZeroQLDebug) != 'True'" TaskName="ZeroQLBuildTask" AssemblyFile="$(MSBuildThisFileDirectory)ZeroQL.MSBuild.dll"/>
@@ -28,8 +27,8 @@
         <Exec Command="dotnet zeroql generate -c %(ZeroQLConfig.Identity)" Outputs="@(ZeroQLOutput)"/>
 
         <ItemGroup>
-            <Compile Remove="@(ZeroQLOutput)"/>
-            <Compile Include="@(ZeroQLOutput)"/>
+            <Compile Remove="@(ZeroQLOutput)" MatchOnMetadata="FullPath" MatchOnMetadataOptions="PathLike"/>
+            <Compile Include="@(ZeroQLOutput)" KeepDuplicates="false"/>
             <FileWrites Include="@(ZeroQLOutput)"/>
         </ItemGroup>
     </Target>
